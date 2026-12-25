@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Footer } from './components/Footer'
 import { gutter, Header } from './components/Header'
 import { SearchHero } from './components/SearchHero'
+import { SearchResults } from './components/SearchResults'
 import { StateMessage } from './components/StateMessage'
 import { useCompanies } from './hooks/useCompanies'
 
@@ -18,9 +19,7 @@ export default function App() {
         {data.status === 'error' && (
           <StateMessage title="Company data is unavailable" detail={`${data.message} Reload the page to try again.`} />
         )}
-        {data.status === 'ready' && (
-          <StateMessage title={`${data.companies.length} companies loaded`} detail="Search and filters are added in the next step." />
-        )}
+        {data.status === 'ready' && <SearchResults companies={data.companies} query={query} />}
       </main>
       <Footer />
     </div>

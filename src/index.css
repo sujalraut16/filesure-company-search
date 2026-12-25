@@ -10,5 +10,8 @@
   --font-sans: "Public Sans", system-ui, sans-serif;
 }
 
-body { color: var(--color-ink); }
-:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+/* In the base layer so that utilities such as outline-none can override these. */
+@layer base {
+  body { color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
